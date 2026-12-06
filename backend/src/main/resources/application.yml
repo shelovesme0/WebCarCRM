@@ -1,0 +1,34 @@
+server:
+  # Hosting platforms (e.g. Render) pass the port in PORT.
+  port: ${PORT:8080}
+  # Behind a proxy (Render) the client address comes from X-Forwarded-For; used by the rate limits.
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: webcarcrm
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/webcarcrm}
+    username: ${DB_USER:webcarcrm}
+    password: ${DB_PASSWORD:webcarcrm}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway; Hibernate only checks that entities match it.
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    # Dev-only default. In production (profile prod, see application-prod.yml) JWT_SECRET is required.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me-0123456789}
+    expiration-min: ${JWT_EXPIRATION_MIN:120}
+  cors:
+    origin: ${CORS_ORIGIN:http://localhost:5173}
+  # Limits on login and registration attempts (see security.ratelimit).
+  rate-limit:
+    login-per-ip-per-minute: ${RATE_LIMIT_LOGIN_PER_IP:20}
+    login-per-email-per15-min: ${RATE_LIMIT_LOGIN_PER_EMAIL:10}
+    register-per-ip-per-hour: ${RATE_LIMIT_REGISTER_PER_IP:10}

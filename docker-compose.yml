@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: webcarcrm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: webcarcrm
+      POSTGRES_USER: webcarcrm
+      POSTGRES_PASSWORD: webcarcrm
+    ports:
+      # Host port. Override with DB_PORT if 5432 is taken by a local PostgreSQL.
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webcarcrm -d webcarcrm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:

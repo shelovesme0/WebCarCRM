@@ -1,0 +1,278 @@
+/*
+ * Motion. Restrained: short, ease-out, transform and opacity only.
+ * Keyframes use fill-mode "backwards", so no transform stays on an element after it has appeared
+ * (a leftover transform would break position: fixed / sticky inside it).
+ */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes row-flash {
+  from {
+    background-color: var(--selected);
+  }
+}
+
+/* ---------- 1. Page and card entrance ---------- */
+.page-enter {
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+}
+.car-card {
+  animation: rise-in var(--dur) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+/* ---------- 2. Car card hover / focus ---------- */
+.car-card {
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur-fast);
+}
+.car-card__photo {
+  overflow: hidden;
+}
+.car-card__photo img {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.car-card:hover,
+.car-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--text-2);
+}
+.car-card:hover .car-card__photo img,
+.car-card:focus-visible .car-card__photo img {
+  transform: scale(1.03);
+}
+
+/* ---------- 3. Sliding tab indicator ---------- */
+.tabs-slide {
+  position: relative;
+  isolation: isolate;
+}
+.tabs-slide__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  pointer-events: none;
+}
+.tabs-slide__indicator--animated {
+  transition:
+    transform var(--dur) var(--ease-out),
+    width var(--dur) var(--ease-out);
+}
+
+/* ---------- 5. Skeletons ---------- */
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-badge);
+  background: var(--surface-2);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--border) 50%, var(--surface-2) 100%);
+  transform: translateX(-100%);
+  animation: shimmer 1.2s linear infinite;
+}
+.sk-line {
+  height: 12px;
+}
+.sk-line--sm {
+  height: 10px;
+}
+.sk-chip {
+  height: 20px;
+}
+.sk-number {
+  width: 40%;
+  height: 30px;
+}
+.sk-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+.car-card--skeleton {
+  pointer-events: none;
+}
+.hero-car--skeleton {
+  aspect-ratio: 16 / 13;
+  border-radius: var(--radius-panel);
+}
+
+/* ---------- 6. Gallery crossfade ---------- */
+.gallery__main > .gallery__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+}
+.gallery__main > .gallery__photo.is-active {
+  opacity: 1;
+}
+
+/* ---------- 7. Theme switch ---------- */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 250ms var(--ease-out),
+    border-color 250ms var(--ease-out),
+    color 250ms var(--ease-out) !important;
+}
+.theme-icon {
+  display: inline-flex;
+  animation: icon-swap var(--dur) var(--ease-out) backwards;
+}
+
+/* ---------- 8. Meters and stages fill from the left ---------- */
+.meter__fill,
+.stages__fill {
+  transform-origin: left center;
+  animation: grow-x var(--dur-slow) var(--ease-out) backwards;
+}
+.stages__fill {
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* ---------- 9. Feedback after an action ---------- */
+.badge {
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+.row-flash,
+.row-flash > td {
+  animation: row-flash 800ms var(--ease-out);
+}
+
+/* ---------- 10. Details panel content ---------- */
+.fade-swap {
+  animation: fade-in var(--dur-fast) var(--ease-out) backwards;
+}
+
+/* ---------- 11. Buttons ---------- */
+.btn,
+.tab,
+.slot {
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast) var(--ease-out);
+}
+.btn:active:not(:disabled),
+.tab:active,
+.slot:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---------- 12. Bottom bar on the car page ---------- */
+.dock {
+  transform: translateY(100%);
+  transition: transform var(--dur) var(--ease-out);
+}
+.dock--visible {
+  transform: none;
+}
+
+/* ---------- Toasts ---------- */
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+  max-width: 100%;
+  padding: 10px 8px 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  pointer-events: auto;
+  animation: toast-in var(--dur) var(--ease-out) backwards;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.toast--leaving {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.toast__mark {
+  display: inline-flex;
+  color: var(--green-text);
+}
+.toast__text {
+  flex: 1;
+}
+
+/* ---------- Reduced motion: everything is instant ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

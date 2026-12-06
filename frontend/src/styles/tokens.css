@@ -1,0 +1,80 @@
+/*
+ * Design tokens. The theme is chosen by data-theme="dark|light" on <html> (see ThemeContext).
+ * Surfaces are separated by tone and a 1px border; there are no shadows.
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1117;
+  --surface: #161b22;
+  --surface-2: #1c222b;
+  --border: #262d38;
+  --text: #e8eaf0;
+  --text-2: #9aa3b2;
+  --accent-text: #9aa4ff;
+  --accent: #4f5bea;
+  --accent-hover: #4350dc;
+  --on-accent: #ffffff;
+  --selected: #1b2036;
+
+  --blue-bg: #1b2340;
+  --blue-text: #9ab0ff;
+  --amber-bg: #2e2414;
+  --amber-text: #f0c674;
+  --green-bg: #12291d;
+  --green-text: #7fd6a2;
+  --gray-bg: #262d38;
+  --gray-text: #c2c8d2;
+  --danger-text: #ff9b94;
+  --danger-bg: #2e1718;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #e3e6eb;
+  --text: #0e1117;
+  --text-2: #5a6170;
+  --accent-text: #4f5bea;
+  --accent: #4f5bea;
+  --accent-hover: #4350dc;
+  --on-accent: #ffffff;
+  --selected: #eef0ff;
+
+  --blue-bg: #e6eeff;
+  --blue-text: #1d3fa8;
+  --amber-bg: #fff1db;
+  --amber-text: #8a4b00;
+  --green-bg: #e3f3ea;
+  --green-text: #145c38;
+  --gray-bg: #e3e6eb;
+  --gray-text: #3e4452;
+  --danger-text: #b42318;
+  --danger-bg: #fdecea;
+}
+
+:root {
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-badge: 6px;
+
+  --control-h: 40px;
+  --control-h-sm: 36px;
+  --control-h-lg: 44px;
+
+  --page-width: 1240px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --sidebar-w: 240px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+}

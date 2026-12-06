@@ -1,0 +1,50 @@
+# Render Blueprint: deploys WebCarCRM on Render's free plan.
+#   webcarcrm-api  -- Spring Boot backend (Docker, backend/Dockerfile)
+#   webcarcrm-web  -- built React frontend (static site); /api/* is proxied to the backend,
+#                     so the browser talks to one origin over HTTPS.
+# The database is an external PostgreSQL (Neon free plan): Render's free PostgreSQL is deleted after 30 days.
+# Step-by-step instructions: docs/DEPLOY.md
+services:
+  - type: web
+    name: webcarcrm-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # jdbc:postgresql://<host>/<database>?sslmode=require  (from the Neon dashboard)
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Comma-separated origins of the frontend, e.g.
+      # https://webcarcrm-web.onrender.com,https://webcarcrm.pp.ua
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: webcarcrm-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      # Pinned so the build does not change when Render moves its default Node.js version
+      # (Vite 8 needs Node.js 20.19+ or 22.12+).
+      - key: NODE_VERSION
+        value: "24"
+    routes:
+      # Must match the backend's public URL (Render shows it on the webcarcrm-api page).
+      - type: rewrite
+        source: /api/*
+        destination: https://webcarcrm-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
